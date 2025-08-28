@@ -1,0 +1,479 @@
+/* Responsive Design Styles */
+
+/* Tablet Styles (768px - 1023px) */
+@media (max-width: 1023px) {
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    .header-title {
+        font-size: var(--font-size-2xl);
+    }
+    
+    .breadcrumb .container {
+        gap: var(--spacing-xs);
+    }
+    
+    .breadcrumb-item {
+        font-size: var(--font-size-xs);
+        padding: var(--spacing-xs);
+    }
+    
+    .calendar-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--spacing-lg);
+    }
+    
+    .type-selection-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+    }
+    
+    .category-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    
+    .therapeutic-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+    
+    .kpi-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    
+    .drug-cards-container {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .results-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .results-controls .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Mobile Styles (up to 767px) */
+@media (max-width: 767px) {
+    :root {
+        --spacing-xs: 0.125rem;
+        --spacing-sm: 0.375rem;
+        --spacing-md: 0.75rem;
+        --spacing-lg: 1rem;
+        --spacing-xl: 1.5rem;
+        --spacing-2xl: 2rem;
+    }
+    
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    .header {
+        padding: var(--spacing-lg) 0;
+    }
+    
+    .header-title {
+        font-size: var(--font-size-xl);
+        flex-direction: column;
+        text-align: center;
+        gap: var(--spacing-sm);
+    }
+    
+    .header-subtitle {
+        font-size: var(--font-size-base);
+    }
+    
+    .breadcrumb {
+        padding: var(--spacing-sm) 0;
+    }
+    
+    .breadcrumb .container {
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: var(--spacing-xs);
+    }
+    
+    .breadcrumb-item {
+        font-size: var(--font-size-xs);
+        padding: var(--spacing-xs) var(--spacing-sm);
+        white-space: nowrap;
+    }
+    
+    .main-content {
+        padding: var(--spacing-lg) 0;
+    }
+    
+    .section-header h2 {
+        font-size: var(--font-size-xl);
+    }
+    
+    .section-header p {
+        font-size: var(--font-size-base);
+    }
+    
+    /* Calendar Grid Mobile */
+    .calendar-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .calendar-section {
+        padding: var(--spacing-md);
+    }
+    
+    .calendar-options {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: var(--spacing-xs);
+    }
+    
+    .calendar-option {
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+    }
+    
+    /* Type Selection Mobile */
+    .type-selection-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .type-card {
+        padding: var(--spacing-lg);
+    }
+    
+    .type-icon {
+        font-size: 2.5rem;
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .type-card h3 {
+        font-size: var(--font-size-xl);
+    }
+    
+    .type-card p {
+        font-size: var(--font-size-base);
+    }
+    
+    /* Category Grid Mobile */
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .category-card {
+        padding: var(--spacing-md);
+    }
+    
+    /* Therapeutic Area Mobile */
+    .therapeutic-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: var(--spacing-sm);
+    }
+    
+    .therapeutic-card {
+        padding: var(--spacing-md);
+    }
+    
+    .therapeutic-card i {
+        font-size: var(--font-size-lg);
+    }
+    
+    .therapeutic-card span {
+        font-size: var(--font-size-xs);
+    }
+    
+    /* KPI Mobile */
+    .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .kpi-card {
+        padding: var(--spacing-md);
+    }
+    
+    /* Drug Cards Mobile */
+    .drug-cards-container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .drug-card-header {
+        padding: var(--spacing-md);
+    }
+    
+    .drug-card-body {
+        padding: var(--spacing-md);
+    }
+    
+    .drug-info-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+    
+    .drug-card-actions {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .drug-card-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Modal Mobile */
+    .modal {
+        padding: var(--spacing-sm);
+        align-items: flex-start;
+        padding-top: var(--spacing-lg);
+    }
+    
+    .modal-content {
+        max-height: calc(100vh - var(--spacing-xl));
+        margin: 0;
+    }
+    
+    .modal-header {
+        padding: var(--spacing-md);
+    }
+    
+    .modal-header h3 {
+        font-size: var(--font-size-lg);
+    }
+    
+    .modal-body {
+        padding: var(--spacing-md);
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+    
+    .modal-footer {
+        flex-direction: column-reverse;
+        gap: var(--spacing-sm);
+        padding-top: var(--spacing-md);
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Button Mobile */
+    .btn {
+        padding: var(--spacing-md) var(--spacing-lg);
+        font-size: var(--font-size-sm);
+    }
+    
+    /* Reminder Actions Mobile */
+    .reminder-actions {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .reminder-actions .btn {
+        width: 100%;
+        justify-content: center;
+        min-width: auto;
+    }
+    
+    /* Typography Mobile Adjustments */
+    .drug-card-title {
+        font-size: var(--font-size-base);
+    }
+    
+    .drug-info-label {
+        font-size: 0.625rem;
+    }
+    
+    .drug-info-value {
+        font-size: var(--font-size-xs);
+    }
+    
+    .pdufa-date-value {
+        font-size: var(--font-size-base);
+    }
+    
+    .designation-tag {
+        font-size: 0.625rem;
+        padding: 0.125rem var(--spacing-xs);
+    }
+    
+    /* Hide certain elements on mobile for better UX */
+    .breadcrumb-separator {
+        display: none;
+    }
+    
+    /* Improve touch targets */
+    .calendar-option,
+    .type-card,
+    .category-card,
+    .therapeutic-card {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .therapeutic-card {
+        flex-direction: column;
+        min-height: 80px;
+    }
+}
+
+/* Very Small Mobile (up to 374px) */
+@media (max-width: 374px) {
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+    
+    .header-title {
+        font-size: var(--font-size-lg);
+    }
+    
+    .therapeutic-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .calendar-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .kpi-value {
+        font-size: var(--font-size-xl);
+    }
+    
+    .modal {
+        padding: var(--spacing-xs);
+    }
+}
+
+/* Large Desktop (1024px and up) */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .calendar-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .drug-cards-container {
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    }
+    
+    .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .therapeutic-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+/* Extra Large Desktop (1440px and up) */
+@media (min-width: 1440px) {
+    .container {
+        max-width: 1600px;
+    }
+    
+    .drug-cards-container {
+        grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    }
+}
+
+/* Print Specific Responsive Adjustments */
+@media print {
+    .drug-cards-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
+    }
+    
+    .drug-card {
+        break-inside: avoid;
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* High DPI Display Adjustments */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+    .drug-card,
+    .type-card,
+    .category-card,
+    .therapeutic-card,
+    .kpi-card {
+        border-width: 0.5px;
+    }
+}
+
+/* Landscape Orientation for Tablets */
+@media (max-width: 1023px) and (orientation: landscape) {
+    .header {
+        padding: var(--spacing-md) 0;
+    }
+    
+    .main-content {
+        padding: var(--spacing-md) 0;
+    }
+    
+    .modal-content {
+        max-height: 85vh;
+    }
+    
+    .therapeutic-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+}
+
+/* Dark Mode Media Query (for future implementation) */
+@media (prefers-color-scheme: dark) {
+    /* This can be expanded later if dark mode is requested */
+    .loading-spinner {
+        background-color: var(--gray-800);
+        color: var(--white);
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .btn {
+        border: 2px solid currentColor;
+    }
+    
+    .drug-card,
+    .type-card,
+    .category-card,
+    .therapeutic-card {
+        border-width: 3px;
+    }
+}

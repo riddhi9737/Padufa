@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDUFA Dashboard - FDA Drug Approval Tracking</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">
+                <i class="fas fa-calendar-check"></i>
+                PDUFA Dashboard
+            </h1>
+            <div class="header-subtitle">FDA Drug Approval Timeline Tracking</div>
+        </div>
+    </header>
+
+    <!-- Navigation Breadcrumb -->
+    <nav class="breadcrumb" id="breadcrumb">
+        <div class="container">
+            <span class="breadcrumb-item active" data-step="calendar">Calendar View</span>
+            <span class="breadcrumb-separator">></span>
+            <span class="breadcrumb-item" data-step="type">NDA/sNDA</span>
+            <span class="breadcrumb-separator">></span>
+            <span class="breadcrumb-item" data-step="category">Category</span>
+            <span class="breadcrumb-separator">></span>
+            <span class="breadcrumb-item" data-step="therapeutic">Therapeutic Area</span>
+            <span class="breadcrumb-separator">></span>
+            <span class="breadcrumb-item" data-step="results">Results</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Calendar View Section -->
+            <section id="calendar-view" class="section active">
+                <div class="section-header">
+                    <h2>Select Time Period</h2>
+                    <p>Choose your preferred time frame to view PDUFA events</p>
+                </div>
+                
+                <div class="calendar-grid">
+                    <!-- Monthly View -->
+                    <div class="calendar-section">
+                        <h3>Monthly</h3>
+                        <div class="calendar-options" id="monthly-options">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Quarterly View -->
+                    <div class="calendar-section">
+                        <h3>Quarterly</h3>
+                        <div class="calendar-options" id="quarterly-options">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Half-Yearly View -->
+                    <div class="calendar-section">
+                        <h3>Half-Yearly</h3>
+                        <div class="calendar-options" id="half-yearly-options">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Yearly View -->
+                    <div class="calendar-section">
+                        <h3>Yearly</h3>
+                        <div class="calendar-options" id="yearly-options">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NDA/sNDA Selection Section -->
+            <section id="type-selection" class="section">
+                <div class="section-header">
+                    <h2>Application Type</h2>
+                    <p>Select between New Drug Application (NDA) or Supplemental NDA (sNDA)</p>
+                </div>
+                
+                <div class="type-selection-grid">
+                    <div class="type-card" data-type="NDA">
+                        <div class="type-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3>NDA</h3>
+                        <p>New Drug Application</p>
+                        <div class="type-description">
+                            Applications for new pharmaceutical products
+                        </div>
+                    </div>
+                    
+                    <div class="type-card" data-type="sNDA">
+                        <div class="type-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h3>sNDA</h3>
+                        <p>Supplemental New Drug Application</p>
+                        <div class="type-description">
+                            Modifications to existing approved drugs
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Selection Section -->
+            <section id="category-selection" class="section">
+                <div class="section-header">
+                    <h2 id="category-title">Select Category</h2>
+                    <p id="category-subtitle">Choose the specific category for your application</p>
+                </div>
+                
+                <div class="category-grid" id="category-options">
+                    <!-- Will be populated by JavaScript based on NDA/sNDA selection -->
+                </div>
+            </section>
+
+            <!-- Therapeutic Area Selection -->
+            <section id="therapeutic-selection" class="section">
+                <div class="section-header">
+                    <h2>Therapeutic Area</h2>
+                    <p>Select the relevant therapeutic area</p>
+                </div>
+                
+                <div class="therapeutic-grid">
+                    <div class="therapeutic-card" data-area="ONCOLOGY">
+                        <i class="fas fa-ribbon"></i>
+                        <span>Oncology</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="AUTOIMMUNE_DISEASE">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Autoimmune Disease</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="CARDIOVASCULAR_DISEASE">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Cardiovascular Disease</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="IMMUNOLOGY">
+                        <i class="fas fa-microscope"></i>
+                        <span>Immunology</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="HAEMATOLOGY">
+                        <i class="fas fa-tint"></i>
+                        <span>Haematology</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="ENDOCRINOLOGY">
+                        <i class="fas fa-pills"></i>
+                        <span>Endocrinology</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="GASTROENTEROLOGY">
+                        <i class="fas fa-stomach"></i>
+                        <span>Gastroenterology</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="NEUROSCIENCES">
+                        <i class="fas fa-brain"></i>
+                        <span>Neurosciences</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="RESPIRATORY_SYSTEM">
+                        <i class="fas fa-lungs"></i>
+                        <span>Respiratory System</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="CNS">
+                        <i class="fas fa-head-side-brain"></i>
+                        <span>CNS</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="DERMATOLOGY">
+                        <i class="fas fa-hand-paper"></i>
+                        <span>Dermatology</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="OPHTHALMOLOGY">
+                        <i class="fas fa-eye"></i>
+                        <span>Ophthalmology</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="ORPHAN_DISEASES">
+                        <i class="fas fa-star"></i>
+                        <span>Orphan Diseases</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="UROLOGY">
+                        <i class="fas fa-kidneys"></i>
+                        <span>Urology</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="ANTI_INFECTIVES">
+                        <i class="fas fa-virus-slash"></i>
+                        <span>Anti-Infectives</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="PAIN">
+                        <i class="fas fa-band-aid"></i>
+                        <span>Pain</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="PSYCHIATRY">
+                        <i class="fas fa-user-md"></i>
+                        <span>Psychiatry</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="RHEUMATOLOGY">
+                        <i class="fas fa-bone"></i>
+                        <span>Rheumatology</span>
+                    </div>
+                    <div class="therapeutic-card" data-area="WOMENS_HEALTH">
+                        <i class="fas fa-female"></i>
+                        <span>Women's Health</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="section">
+                <div class="section-header">
+                    <h2>PDUFA Dashboard Results</h2>
+                    <div class="results-controls">
+                        <button class="btn btn-primary" id="add-drug-btn">
+                            <i class="fas fa-plus"></i>
+                            Add New Entry
+                        </button>
+                        <button class="btn btn-secondary" id="export-btn">
+                            <i class="fas fa-download"></i>
+                            Export Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Summary -->
+                <div class="kpi-section">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <div class="kpi-value" id="total-pdufa">0</div>
+                                <div class="kpi-label">Total PDUFAs</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <div class="kpi-value" id="nda-count">0</div>
+                                <div class="kpi-label">NDA Applications</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <div class="kpi-value" id="snda-count">0</div>
+                                <div class="kpi-label">sNDA Applications</div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <div class="kpi-value" id="priority-count">0</div>
+                                <div class="kpi-label">Priority Reviews</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drug Cards -->
+                <div class="drug-cards-container" id="drug-cards">
+                    <!-- Drug cards will be populated by JavaScript -->
+                    <div class="empty-state" id="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>No PDUFA entries found</h3>
+                        <p>Add your first drug entry to get started with tracking PDUFA dates.</p>
+                        <button class="btn btn-primary" onclick="document.getElementById('add-drug-btn').click()">
+                            Add New Entry
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Drug Entry Modal -->
+    <div class="modal" id="drug-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Drug Entry</h3>
+                <button class="modal-close" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="drug-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="drug-name">Drug Name *</label>
+                            <input type="text" id="drug-name" name="drugName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="active-ingredient">Active Ingredient *</label>
+                            <input type="text" id="active-ingredient" name="activeIngredient" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company-name">Company Name *</label>
+                            <input type="text" id="company-name" name="companyName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="route-administration">Route of Administration</label>
+                            <input type="text" id="route-administration" name="routeOfAdministration">
+                        </div>
+                        <div class="form-group">
+                            <label for="dosage-form">Dosage Form</label>
+                            <input type="text" id="dosage-form" name="dosageForm">
+                        </div>
+                        <div class="form-group">
+                            <label for="strength">Strength</label>
+                            <input type="text" id="strength" name="strength">
+                        </div>
+                        <div class="form-group">
+                            <label for="dosing-regimen">Dosing Regimen</label>
+                            <input type="text" id="dosing-regimen" name="dosingRegimen">
+                        </div>
+                        <div class="form-group">
+                            <label for="indication">Indication *</label>
+                            <textarea id="indication" name="indication" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="pdufa-date">PDUFA Date *</label>
+                            <input type="date" id="pdufa-date" name="pdufaDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="peak-sales">Peak Sales (USD)</label>
+                            <input type="number" id="peak-sales" name="peakSales" step="0.01">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="comments">Comments</label>
+                            <textarea id="comments" name="comments"></textarea>
+                        </div>
+                        <div class="form-group full-width" id="nda-mapping-group" style="display: none;">
+                            <label for="linked-nda">Link to Existing NDA *</label>
+                            <select id="linked-nda" name="linkedNda">
+                                <option value="">Select an existing NDA...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- FDA Designations -->
+                    <div class="form-section">
+                        <h4>FDA Designations</h4>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="designations" value="Priority Review">
+                                <span class="checkmark"></span>
+                                Priority Review
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="designations" value="Standard Review">
+                                <span class="checkmark"></span>
+                                Standard Review
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="designations" value="Fast Track Designation">
+                                <span class="checkmark"></span>
+                                Fast Track Designation
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="designations" value="Breakthrough Therapy Designation">
+                                <span class="checkmark"></span>
+                                Breakthrough Therapy Designation
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="designations" value="Orphan Drug Designation">
+                                <span class="checkmark"></span>
+                                Orphan Drug Designation
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="designations" value="Rare Pediatric Disease Designation">
+                                <span class="checkmark"></span>
+                                Rare Pediatric Disease Designation
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Entry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reminder Modal -->
+    <div class="modal" id="reminder-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>PDUFA Date Reminder</h3>
+                <button class="modal-close" id="close-reminder-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="reminder-content" id="reminder-content">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+                <div class="reminder-actions">
+                    <button class="btn btn-success" id="approve-btn">
+                        <i class="fas fa-check"></i>
+                        Mark as Approved
+                    </button>
+                    <button class="btn btn-warning" id="crl-btn">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Mark as CRL
+                    </button>
+                    <button class="btn btn-secondary" id="remind-later-btn">
+                        Remind Later
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="scripts/data-manager.js"></script>
+    <script src="scripts/calendar.js"></script>
+    <script src="scripts/drug-cards.js"></script>
+    <script src="scripts/reminders.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
